@@ -96,6 +96,29 @@ public class Event {
         return EventStatus.valueOf(status.name());
     }
 
+    /** Replaces the editable fields. EventService checks the rules first. */
+    public void update(String title, String description, Category category, String location,
+                       Instant startAt, Instant endAt, Instant registrationDeadline,
+                       int capacity, int requiredVolunteers) {
+        this.title = title;
+        this.description = description;
+        this.category = category;
+        this.location = location;
+        this.startAt = startAt;
+        this.endAt = endAt;
+        this.registrationDeadline = registrationDeadline;
+        this.capacity = capacity;
+        this.requiredVolunteers = requiredVolunteers;
+    }
+
+    public void publish() {
+        this.status = StoredStatus.PUBLISHED;
+    }
+
+    public void cancel() {
+        this.status = StoredStatus.CANCELLED;
+    }
+
     public UUID getId() { return id; }
     public String getTitle() { return title; }
     public String getDescription() { return description; }
